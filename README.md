@@ -1,65 +1,54 @@
-# TrafficMoE: Heterogeneity-aware Mixture of Experts for Encrypted Traffic Classification
+<div align="center">
+<h1>TrafficMoE </h1>
+<h3>Heterogeneity-aware Mixture of Experts for Encrypted Traffic Classification</h3>
+</div>
 
-[![Pytorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
+## Environment Setup
+- Create python environment
+    - `conda create -n trafficmoe python=3.9 -y`
+    - `conda activate trafficmoe`
+- Install Mamba 1.1.1
+    - `cd mamba-1p1p1`
+    - `pip install -e .`
+- Install other dependent libraries
+    - `pip install -r requirements.txt`
 
+## Data Preparation
+### Download our processed datasets
+The dataset used in this project is publicly available. You can download the compressed dataset from [Baidu Drive](https://pan.baidu.com/s/1blCIMAKX1aNzUaklGzcv3g?pwd=ymfc) or [Google Drive](https://drive.google.com/drive/folders/18TctR37yokZeRhh_PR3OPF5iaNz9bBqi?usp=sharing).
 
-This is the official PyTorch implementation for the paper: **TrafficMoE: Heterogeneity-aware Mixture of Experts for Encrypted Traffic Classification**.
-
-
-Create a virtual environment and install the required packages:
-```bash
-conda create -n trafficmoe python=3.9 -y
-conda activate trafficmoe
-pip install torch torchvision torchaudio
-pip install timm tensorboard numpy
-```
-📂 Data Preparation
-```bash
-## 📂 Data Preparation
-
-The dataset used in this project is publicly available. You can download the compressed dataset  from the following links:
-
-
-* [Google Drive (谷歌云盘)](https://drive.google.com/drive/folders/18TctR37yokZeRhh_PR3OPF5iaNz9bBqi?usp=drive_link)
-
-After downloading the dataset, extract it into the `ddos_datasets/flow_image/` directory. The folder structure should look exactly like this:
-
+After downloading the dataset, extract it into the 'datasets/' directory. Each finetune dataset is organized into the following structure:
 ```text
-
-dataset/finetune
-├── train/
-│   ├── class_0/
-│   │   ├── sample1.npy
-│   │   └── sample2.npy
-│   └── class_1/
-├── valid/
-│   └── ...
-└── test/
-    └── ...
+.
+|-- train
+|   |-- Category 1
+|   |   |-- Sample 1
+|   |   |-- Sample 2
+|   |   |-- ...
+|   |   `-- Sample M
+|   |-- Category 2
+|   |-- ...
+|   `-- Catergory N
+|-- test
+`-- valid
 ```
 
-🚀 Training Pipeline
-The training process of TrafficMoE consists of two stages: Pre-training and Fine-tuning.
-
-Stage 1: Pre-training
-In this stage, the model is trained in a self-supervised manner to reconstruct masked packet patches.
-
+## Run TrafficMoE
+- Run pre-training:
 ```bash
 python src/pretrain_npy.py \
     --model traffic_moe_pretrain \
     --data_path ./datasets/pretrain \
     --output_dir ./output/pretrain \
+    --log_dir ./output/pretrain \
     --steps 150000 \
     --batch_size 128 \
     --lr 1e-3 \
     --warmup_epochs 1 \
     --weight_decay 0.05 \
-    --no_amp
  ```
-Stage 2: Fine-tuning
-After pre-training, fine-tune the model with a classification head on your specific traffic dataset. We load the pre-trained weights using the --finetune argument.
-
-
+ 
+- Run fine-tuning (including evaluation)
 ```bash
 python src/fine-tune_npy.py \
     --model traffic_moe_classifier \
@@ -73,3 +62,4 @@ python src/fine-tune_npy.py \
     --nb_classes 8 \
     --device cuda
  ```
+ The pre-trained checkpoint of TrafficMoE is also available from [Baidu Drive](https://pan.baidu.com/s/1blCIMAKX1aNzUaklGzcv3g?pwd=ymfc) or [Google Drive](https://drive.google.com/drive/folders/18TctR37yokZeRhh_PR3OPF5iaNz9bBqi?usp=sharing).
