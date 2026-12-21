@@ -10,6 +10,15 @@
 - Install Mamba 1.1.1
     - `cd mamba-1p1p1`
     - `pip install -e .`
+    
+    If you encounter the following issue during installation: [Building wheel for causal-conv1d (setup.py) ... error], you can take the following steps:
+    - `cd ..`
+    - `unzip causal-conv1d-1.1.0.zip`
+    - `cd causal-conv1d-1.1.0`
+    - `CAUSAL_CONV1D_FORCE_BUILD=TRUE python -m pip install . --no-build-isolation -v`
+    
+    Then, proceed with the rest of the Mamba 1.1.1 installation.
+    
 - Install other dependent libraries
     - `pip install -r requirements.txt`
 
@@ -45,7 +54,7 @@ python src/pretrain_npy.py \
     --batch_size 128 \
     --lr 1e-3 \
     --warmup_epochs 1 \
-    --weight_decay 0.05 \
+    --weight_decay 0.05
  ```
  
 - Run fine-tuning (including evaluation)
