@@ -5,7 +5,7 @@
 
 ## Environment Setup
 - Create python environment
-    - `conda create -n trafficmoe python=3.9 -y`
+    - `conda create -n trafficmoe python=3.10 -y`
     - `conda activate trafficmoe`
 - Install Mamba 1.1.1
     - `cd mamba-1p1p1`
